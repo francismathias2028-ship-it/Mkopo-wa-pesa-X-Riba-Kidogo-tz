@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesa-X Mkopo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>PESA-X MKOPO</h2>
+
+<div class="steps">
+  <span class="active">1.Taarifa</span>
+  <span>2.Mkopo</span>
+  <span>3.Uhakiki</span>
+  <span>4.Tuma</span>
+</div>
+
+<!-- STEP 1 -->
+<div class="step active" id="step1">
+<h3>Taarifa Binafsi</h3>
+
+<input id="jina" type="text" placeholder="Jina kamili">
+<input id="simu" type="number" placeholder="Namba ya simu">
+<input id="mkoa" type="text" placeholder="Mkoa">
+<input id="wilaya" type="text" placeholder="Wilaya / Kata / Kitongoji">
+<input id="mtaa" type="text" placeholder="Jina la mtaa unaoishi">
+<input id="kazi" type="text" placeholder="Unafanya kazi gani">
+<input id="ndugu" type="number" placeholder="Namba ya mtu wako wa karibu">
+<input id="nida" type="number" placeholder="Namba ya NIDA">
+
+<button onclick="validateStep1()">Endelea</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="step2">
+<h3>Maelezo ya Mkopo</h3>
+
+<select id="amount">
+<option value="">Chagua kiasi cha mkopo</option>
+<option value="50000">50,000</option>
+<option value="100000">100,000</option>
+<option value="200000">200,000</option>
+<option value="300000">300,000</option>
+<option value="400000">400,000</option>
+<option value="500000">500,000</option>
+<option value="600000">600,000</option>
+<option value="700000">700,000</option>
+<option value="800000">800,000</option>
+<option value="900000">900,000</option>
+<option value="900000">900,000</option>
+<option value="1000000">1000,000</option>
+</select>
+
+<select id="period">
+<option value="">Chagua muda wa marejesho</option>
+<option value="3">Miezi 3 (6%)</option>
+<option value="6">Miezi 6 (8%)</option>
+</select>
+
+<div class="result">
+<p>Riba: TSh <span id="interest">0</span></p>
+<p>Akiba (12.5%): TSh <span id="akiba">0</span></p>
+<p>Jumla ya Marejesho: TSh <span id="total">0</span></p>
+</div>
+
+<button onclick="validateStep2()">Endelea</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="step3">
+<h3>Uhakiki</h3>
+<p>Hakikisha taarifa zako ni sahihi kabla ya kutuma.</p>
+
+<button onclick="nextStep(4)">Endelea</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" id="step4">
+<h3>Tuma Maombi</h3>
+<button onclick="sendToWhatsApp()">TUMA</button>
+</div>
+
+<p id="msg" style="color:red;"></p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
